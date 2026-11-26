@@ -46,7 +46,6 @@ func (this *RedisCache) Instance(dsn *url.URL) {
 }
 
 func (this *RedisCache) Get(key string) (value interface{}) {
-	fmt.Println("Redis Get", this.instance)
 	value, _ = this.instance.Get(this.Ctx(), key).Result()
 	return
 }
