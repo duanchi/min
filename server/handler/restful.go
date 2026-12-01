@@ -7,6 +7,8 @@ import (
 	"runtime/debug"
 	"strings"
 
+	"uuid"
+
 	"github.com/duanchi/min/v2/config"
 	_interface "github.com/duanchi/min/v2/interface"
 	"github.com/duanchi/min/v2/server/httpserver"
@@ -15,7 +17,6 @@ import (
 	serverTypes "github.com/duanchi/min/v2/server/types"
 	"github.com/duanchi/min/v2/server/websocket"
 	"github.com/duanchi/min/v2/types"
-	uuid "github.com/satori/go.uuid"
 )
 
 func RestfulHandle(resource string, controller serverTypes.RestfulRoute, ctx *context.Context, engine *httpserver.Httpserver) error {

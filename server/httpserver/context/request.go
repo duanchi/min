@@ -1,9 +1,10 @@
 package context
 
 import (
+	"strings"
+
 	"github.com/gofiber/fiber/v2"
 	"github.com/valyala/fasthttp"
-	"strings"
 )
 
 type Request struct {

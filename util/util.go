@@ -7,8 +7,6 @@ import (
 	"reflect"
 	"time"
 	"unsafe"
-
-	uuid "github.com/satori/go.uuid"
 )
 
 func GetType(i interface{}) reflect.Type {
@@ -23,10 +21,6 @@ func Getenv(key string, defaults string) string {
 	} else {
 		return result
 	}
-}
-
-func GenerateUUID() uuid.UUID {
-	return uuid.NewV4()
 }
 
 func RandomString(n int) string {

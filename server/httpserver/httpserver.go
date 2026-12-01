@@ -8,7 +8,7 @@ import (
 	"github.com/duanchi/min/v2/server/types"
 	"github.com/duanchi/min/v2/types/config"
 	"github.com/duanchi/min/v2/util"
-	jsonv2 "github.com/go-json-experiment/json"
+	"github.com/go-json-experiment/json"
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/log"
 	"github.com/gofiber/fiber/v2/middleware/logger"
@@ -44,8 +44,8 @@ func New(configuration config.ServerConfig) *Httpserver {
 		// 启用 json tag 的 format 选项(如 json:"create_time,format:'2006-01-02 15:04:05'"),
 		// FormatNilSliceAsNull/FormatNilMapAsNull 保持与 v1 编码器的 null 输出语义一致
 		JSONEncoder: func(v interface{}) ([]byte, error) {
-			return jsonv2.Marshal(v,
-				jsonv2.ExperimentalSupportFormatTag(true),
+			return json.Marshal(v,
+				json.ExperimentalSupportFormatTag(true),
 				// jsonv2.FormatNilSliceAsNull(true),
 				// jsonv2.FormatNilMapAsNull(true),
 			)
