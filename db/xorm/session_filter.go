@@ -58,7 +58,7 @@ func (session *Session) FilterWithOption(filterOptions FilterOptions, value any,
 		if !util.IsZero(value) {
 			return session.applyFilter(filterOptions, value)
 		}
-
+		return session
 	}
 }
 
