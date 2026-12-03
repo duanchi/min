@@ -29,6 +29,11 @@ func (session *Session) FilterWithOption(filterOptions FilterOptions, value any,
 		defaultValue = util.ToString(defaults[0])
 	}
 	switch value.(type) {
+	/*case map[string]any:
+	if v, has := value.(map[string]any)[filterOptions.QueryKey]; has {
+		return session.applyFilter(filterOptions, v)
+	}
+	return session*/
 	case *context.Context:
 		v := value.(*context.Context).Query(filterOptions.QueryKey, defaultValue)
 		if v == "" {
@@ -36,7 +41,24 @@ func (session *Session) FilterWithOption(filterOptions FilterOptions, value any,
 		}
 		return session.applyFilter(filterOptions, v)
 	default:
-		return session.applyFilter(filterOptions, value)
+		// 用反射判断：是不是 key 为 string 的 map
+		t := reflect.TypeOf(value)
+		if t != nil && t.Kind() == reflect.Map && t.Key().Kind() == reflect.String {
+			val := reflect.ValueOf(value)
+			iter := val.MapRange()
+			for iter.Next() {
+				k := iter.Key().String()
+				if k == filterOptions.QueryKey && !util.IsZero(iter.Value().Interface()) {
+					return session.applyFilter(filterOptions, iter.Value().Interface())
+				}
+			}
+			return session
+		}
+
+		if !util.IsZero(value) {
+			return session.applyFilter(filterOptions, value)
+		}
+
 	}
 }
 
@@ -46,6 +68,19 @@ func (session *Session) Filter(column string, value any, defaults ...any) *Sessi
 		Column:     column,
 		FilterMode: FILTER_MODE_EQUAL,
 	}, value, defaults...)
+}
+
+func (session *Session) FilterWithMap(filter map[string]any) *Session {
+	for c, v := range filter {
+		if !util.IsZero(v) {
+			session = session.FilterWithOption(FilterOptions{
+				QueryKey:   c,
+				Column:     c,
+				FilterMode: FILTER_MODE_EQUAL,
+			}, v)
+		}
+	}
+	return session
 }
 
 func (session *Session) FilterWithContext(ctx *context.Context, column ...string) *Session {
